@@ -33,7 +33,7 @@ Dans un terminal ouvert **dans le dossier du projet** :
 1. `bash scripts/ops/run-on-vps.sh prerequisites` : installe `pg_dump` 18 et `rclone` sur le serveur (une fois).
 2. `bash scripts/ops/run-on-vps.sh mega` : demande le mot de passe du compte Mega (masqué : rien ne s'affiche en tapant), branche la copie hors serveur, teste la connexion et lance une sauvegarde complète. Le mot de passe ne passe ni par la conversation, ni par l'historique du terminal, ni par les arguments d'une commande ; rclone ne le garde que masqué dans `/root/.config/rclone/rclone.conf` (droits 600).
 - Compte Mega **dédié aux sauvegardes**, sans double authentification, mot de passe unique.
-- La rotation distante supprime sur Mega les archives de plus de 7 jours (`BACKUP_KEEP_DAYS`), pour ne pas remplir le compte.
+- La rotation distante supprime sur Mega les archives de plus de 7 jours (`BACKUP_KEEP_DAYS`), pour ne pas remplir le compte. La suppression est **définitive** (option `--mega-hard-delete`, propre aux stockages MEGA) : sans elle, les fichiers restaient dans la corbeille de Mega et prenaient de la place (environ 2,9 Go accumulés, corbeille vidée le 2026-11-28). Une archive supprimée par la rotation n'est donc plus récupérable depuis la corbeille.
 
 ## Installation sur le VPS (à faire une fois, en root)
 ```bash
