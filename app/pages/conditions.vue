@@ -3,17 +3,17 @@ useHead({ title: 'Conditions d’utilisation – Clippeak' })
 </script>
 
 <template>
-  <LegalLayout title="Conditions d’utilisation" updated="28 octobre 2026">
+  <LegalLayout title="Conditions d’utilisation" updated="30 novembre 2026">
     <p>Clippeak est un service en bêta, accessible sur invitation. En te connectant, tu acceptes les conditions ci-dessous.</p>
 
     <h2>Le service</h2>
-    <p>Clippeak repère les bons moments de tes lives Twitch, en fait des clips verticaux et te les propose. <strong>Tu valides chaque clip : rien n’est publié sans ton accord.</strong> Approuver un clip ne le publie pas ; la publication est une action séparée, disponible plus tard.</p>
+    <p>Clippeak repère les bons moments de tes lives Twitch, en fait des clips verticaux et te les propose. <strong>Tu valides chaque clip : rien n’est publié sans ton accord.</strong> Approuver un clip ne le publie pas ; la publication est une action séparée, que tu lances toi-même vers les plateformes que tu as connectées (tout de suite ou, quand la plateforme le permet, à la date que tu choisis).</p>
 
     <h2>Accès sur invitation</h2>
     <p>L’accès est limité aux chaînes invitées, pour que le service reste rapide pour chacun. Une invitation peut être retirée ; tes données sont alors conservées jusqu’à ta demande de suppression (voir la <NuxtLink to="/confidentialite">politique de confidentialité</NuxtLink>).</p>
 
     <h2>Offres et limites</h2>
-    <p>Le nombre de clips que Clippeak prépare chaque mois est limité selon ton offre. Une offre payante peut être proposée : le paiement et la gestion de l’abonnement (carte, factures, annulation) se font chez Stripe. Quand ta limite du mois est atteinte, tes lives sont mis en attente et reprennent le mois suivant ; tes clips déjà préparés restent disponibles. Les prix sont indiqués en euros, sans TVA : TVA non applicable, art. 293 B du CGI. Les offres, limites et prix peuvent évoluer, et tu en es informé avant tout changement qui te concerne.</p>
+    <p>Ce que Clippeak prépare chaque mois est limité selon ton offre. L’offre gratuite couvre 2 lives par mois, découpés en entier ; le parrainage peut en ajouter. L’offre payante se compte en clips. Le temps de live dont le contenu est analysé est lui aussi limité : 10 heures par mois en gratuit, 100 heures avec l’offre payante. Une offre payante peut être proposée : le paiement et la gestion de l’abonnement (carte, factures, annulation) se font chez Stripe. Quand ta limite du mois est atteinte, tes lives sont mis en attente et reprennent le mois suivant ; tes clips déjà préparés restent disponibles. Les prix sont indiqués en euros, sans TVA : TVA non applicable, art. 293 B du CGI. Les offres, limites et prix peuvent évoluer, et tu en es informé avant tout changement qui te concerne.</p>
     <p>L’offre payante s’achète par packs de 120 clips par mois (de 1 à 5 packs), au même prix par pack. Tu choisis un paiement mensuel, facturé chaque mois, ou annuel, facturé en une seule fois pour douze mois à un prix inférieur à douze mensualités. L’abonnement se renouvelle automatiquement à la fin de chaque période. Tu peux le résilier à tout moment depuis « Gérer mon abonnement » : il reste actif jusqu’à la fin de la période déjà payée, puis ton compte repasse à l’offre gratuite. Tu peux aussi changer le nombre de packs ou le rythme de paiement depuis ce même portail.</p>
 
     <h2>Ton contenu</h2>
