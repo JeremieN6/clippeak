@@ -181,3 +181,20 @@ test('an idle task error is logged and the worker keeps polling', async () => {
   })
   assert.ok(logs.some(l => /tache de fond/.test(l)))
 })
+
+test('idleWait replaces the poll sleep when the queue is empty and sleep is never called', async () => {
+  const { store, events } = fakeStore([job('a')])
+  let waits = 0
+  let sleeps = 0
+  const summary = await runClipWorker({
+    store,
+    sleep: async () => { sleeps++ },
+    idleWait: async () => { waits++ },
+    shouldStop: () => waits >= 2,
+    render: async j => ({ outputPath: `/out/${j.id}.mp4` })
+  })
+  assert.deepEqual(summary, { done: 1, failed: 0 })
+  assert.equal(waits, 2)
+  assert.equal(sleeps, 0)
+  assert.deepEqual(events, ['requeue', 'claim a', 'review a /out/a.mp4'])
+})

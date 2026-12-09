@@ -23,6 +23,8 @@ export interface WorkerOptions {
   // auquel cas la boucle repart tout de suite au lieu de dormir.
   idleTask?: () => Promise<boolean>
   pollMs?: number
+  // Remplace le sommeil de `pollMs` quand rien n'est a faire : permet au worker de ne plus interroger la base a vide (voir idleGate.ts).
+  idleWait?: () => Promise<void>
   errorBackoffMs?: number
   sleep?: (ms: number) => Promise<void>
   log?: (message: string, detail?: unknown) => void
@@ -65,7 +67,7 @@ export async function runClipWorker(options: WorkerOptions): Promise<WorkerSumma
           log('tache de fond en echec', error)
         }
       }
-      if (!worked) await sleep(pollMs)
+      if (!worked) await (options.idleWait ? options.idleWait() : sleep(pollMs))
       continue
     }
 
