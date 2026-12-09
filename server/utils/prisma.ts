@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { PrismaClient } from '@prisma/client'
+import { withWakeSignal } from './wakeSignal'
 
 function readEnvValueFromDotEnvLocal(key: string) {
   try {
@@ -40,7 +41,14 @@ declare global {
   var __prisma__: PrismaClient | undefined
 }
 
-export const prisma = globalThis.__prisma__ ?? new PrismaClient()
+// Le site previent le worker de chaque ecriture utile (fichier de signal local) et reessaie ses lectures quand Neon se reveille d'une veille.
+// Le worker, process separe qui se declare dans loadEnvLocal.ts, ne se signale pas a lui-meme.
+function createClient(): PrismaClient {
+  const client = new PrismaClient()
+  return process.env.CLIPPEAK_PROCESS === 'worker' ? client : withWakeSignal(client)
+}
+
+export const prisma = globalThis.__prisma__ ?? createClient()
 
 if (process.env.NODE_ENV !== 'production') {
   globalThis.__prisma__ = prisma

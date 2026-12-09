@@ -1,6 +1,7 @@
 import { prisma } from '../../utils/prisma'
 import { readEnv } from '../../utils/env'
 import { requireStudioAdmin } from '../../utils/studioAuth'
+import { touchWake } from '../../utils/wakeSignal'
 import { UPGRADE_RULE, recommendation, summarize, verdictOf } from '../../utils/clipping/capacity'
 
 // Capacite du serveur pour l'onglet « Capacite » de l'administration (admin seulement) : derniere mesure, courbe de charge des dernieres 24 h,
@@ -10,6 +11,8 @@ const BUCKET_MS = 15 * 60_000
 
 export default defineEventHandler(async (event) => {
   requireStudioAdmin(event)
+  // Au repos, le worker garde ses mesures en memoire (Neon dort) : regarder cet onglet lui demande de les enregistrer, pour des courbes a jour.
+  touchWake()
   const now = Date.now()
   const [latest, recent, renders, analysis, share, detection] = await Promise.all([
     prisma.opsSample.findFirst({ orderBy: { at: 'desc' } }),
