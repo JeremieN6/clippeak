@@ -1,119 +1,140 @@
 # Clippeak
 
-Clippeak est une landing page SaaS construite avec Nuxt pour simuler une V1 de produit autour du clipping Twitch. L'objectif de cette version est de montrer la proposition de valeur, faire vivre un faux flow de traitement de VOD, collecter des feedbacks qualifiés, puis donner une vue admin simple pour piloter les retours.
+**Clippeak transforme les lives Twitch d'un streamer en clips verticaux prêts à publier.**
 
-## Objectif du projet
+Le streamer connecte sa chaîne une fois. Après chaque live, Clippeak repère les bons moments, monte les clips et les lui propose. Il regarde, approuve, puis publie. **Rien n'est jamais publié sans son accord.**
 
-Livrer une V1 fonctionnelle qui permet de :
+En ligne : [clippeak.sassify.fr](https://clippeak.sassify.fr) (bêta, accès sur invitation, interface en français).
 
-- presenter le produit et sa promesse sur une landing page claire
-- simuler un parcours "Try now" avec progression, etapes et resultat telechargeable
-- collecter du feedback utilisateur via un formulaire branche a l'API
-- consulter les retours dans un espace admin protege par mot de passe
+## Ce que ça fait
 
-## Etat actuel
+1. **Récupère le live.** Twitch prévient Clippeak (EventSub), avec un rattrapage périodique si une notification se perd. L'analyse peut commencer pendant le direct.
+2. **Trouve les moments forts.** La parole du live est transcrite et lue par un modèle (Claude) qui repère des passages de 20 à 60 secondes, avec une accroche et une chute. Les pics d'activité du chat servent de bonus, et de repli si la lecture du contenu n'est pas disponible. Les clips de référence donnés par le streamer aident à reconnaître son style.
+3. **Monte chaque clip** en 1080 × 1920 : coupe, titre, sous-titres mot à mot, zoom d'ouverture, cadrage qui suit le visage du streamer, écran partagé contenu et caméra, avatar, illustrations et sons.
+4. **Contrôle la qualité** (synchronisation, silences, image figée, streamer visible), puis présente les clips par lots de 4.
+5. **Le streamer valide** dans son studio : approuver, refuser, corriger le titre ou la légende.
+6. **Publie à sa demande** sur la plateforme choisie.
 
-Phase actuelle : V1 fonctionnelle, hors migration base de donnees appliquee.
+### Publication
 
-Avancement estime : 90%.
+| Plateforme | État |
+|---|---|
+| YouTube Shorts | Fonctionne, les vidéos sortent en public. Publication immédiate ou programmée. Audit de l'API YouTube en cours. |
+| TikTok | Intégré (publication directe, avec les réglages imposés par TikTok). Application approuvée par TikTok, pas encore utilisé en production. Tant que l'audit de publication n'est pas passé, les vidéos restent privées. |
+| Instagram Reels | Fonctionne sur le compte du projet. L'ouverture aux autres comptes dépend de la validation de Meta. |
 
-Ce qui est deja en place :
+Des **extraits longs** en 16:9 (3 minutes et plus) peuvent aussi être préparés pour YouTube, avec l'offre payante.
 
-- landing page marketing complete
-- parcours interactif /try-now avec simulation de processing
-- generation d'un ZIP beta telechargeable
-- formulaire de feedback connecte a l'API
-- endpoint POST /api/feedback
-- espace /admin protege par mot de passe
-- metriques et tableau des feedbacks cote admin
-- build de production valide
+## Offres
 
-Point de blocage actuel :
+- **Gratuit :** 2 lives par mois, découpés en entier. Chaque streamer parrainé ajoute un live, jusqu'à 5 par mois.
+- **Creator :** par packs de 120 clips par mois, en mensuel ou en annuel (paiement Stripe). La page d'accueil l'annonce encore comme « bientôt disponible ».
 
-- la migration Prisma est versionnee, mais n'a pas encore ete appliquee sur Neon a cause d'un probleme de connectivite a la base (erreur P1001 lors de la derniere session)
+L'analyse par le contenu est plafonnée à 10 heures de live par mois en gratuit, 100 heures avec Creator.
 
-## Etapes suivantes
+## Ce qu'on trouve dans l'application
 
-Les prochaines actions prevues sont :
+| Adresse | Rôle |
+|---|---|
+| `/` | Page d'accueil |
+| `/try-now` | Démonstration : une simulation, annoncée comme telle |
+| `/connexion`, `/inscription`, `/attente` | Connexion avec Twitch, invitations et file d'attente |
+| `/studio` | Espace du streamer : configuration guidée, clips à valider, publication, offre, parrainage, vote des prochaines fonctions, export et suppression de ses données |
+| `/admin` | Pilotage : chaînes, invitations, ouverture par vagues, VODs, charge du serveur, feuille de route, retours |
+| `/confidentialite`, `/conditions` | Pages légales |
 
-1. retablir la connectivite a Neon
-2. appliquer la migration Prisma sur la base distante
-3. verifier un insert reel de feedback en environnement de developpement
-4. revalider le parcours complet avec persistance effective des donnees
+## Comment c'est construit
 
-## Stack technique
+Deux processus tournent côte à côte :
 
-- Nuxt 4
-- Vue 3
-- Tailwind CSS
-- Prisma ORM
-- PostgreSQL via Neon
-- Zod pour la validation des payloads
+- **le site** (Nuxt) : pages et API ;
+- **le worker** (`server/worker/`) : analyse des lives, rendu vidéo, publication. Un rendu ne bloque ainsi jamais le site. La file de rendu est une table de la base, sans Redis. Quand il n'a rien à faire, le worker arrête d'interroger la base pour la laisser se mettre en veille.
 
-## Parcours disponibles
+| Besoin | Outil |
+|---|---|
+| Interface et API | Nuxt 4, Vue 3, Tailwind CSS |
+| Base de données | PostgreSQL (Neon) avec Prisma 6 |
+| Validation | Zod |
+| Vidéo | ffmpeg |
+| Transcription | Groq, ou Whisper en local en secours |
+| Lecture des moments | API Claude (facultative : une note locale prend le relais) |
+| Reconnaissance du visage | OpenCV, sur le serveur |
+| Mesure d'audience | PostHog, seulement après consentement |
+| Déploiement | GitHub Actions, SSH, pm2 sur un VPS |
 
-- / : landing page principale
-- /try-now : simulation interactive du produit
-- /feedback : redirection vers /admin
-- /admin : acces protege aux metriques et feedbacks
+### Où chercher dans le code
 
-## Installation
+```
+app/                    pages et composants (landing, studio, admin)
+server/api/             routes de l'API
+server/worker/          étapes du worker
+server/utils/clipping/  logique métier et tests unitaires (à côté de chaque fichier)
+prisma/                 schéma et migrations
+scripts/ops/            exploitation du serveur (migrations, sauvegardes, clés)
+scripts/integration/    tests d'intégration sur une base jetable
+scripts/whisper/        transcription locale
+scripts/vision/         détection du visage et de la mise en page
+```
 
-Installer les dependances :
+## Lancer le projet en local
+
+Il faut Node 22 et une base PostgreSQL.
 
 ```bash
 npm install
 ```
 
-## Variables d'environnement
+Copier `.env.example` vers `.env.local`, puis renseigner au minimum `DATABASE_URL` et `ADMIN_PASSWORD`. Toutes les autres variables y sont décrites ; une fonction sans ses clés reste désactivée.
 
-Le projet attend au minimum :
+Créer les tables (la commande lit `DATABASE_URL` dans l'environnement du terminal) :
 
-```env
-DATABASE_URL="postgresql://..."
-ADMIN_PASSWORD="mot-de-passe-admin"
+```bash
+npx prisma migrate deploy
 ```
 
-Notes :
-
-- DATABASE_URL est necessaire pour Prisma et les endpoints relies aux feedbacks
-- ADMIN_PASSWORD protege l'acces a la route admin
-- la route admin sait aussi relire une valeur depuis .env.local en fallback
-
-## Lancer le projet
-
-Demarrer le serveur de developpement :
+Démarrer le site sur `http://localhost:3000` :
 
 ```bash
 npm run dev
 ```
 
-Application disponible sur http://localhost:3000.
+### Le worker
 
-## Scripts utiles
+Il a besoin de **ffmpeg** et, selon les fonctions utilisées, de Python avec `faster-whisper` et `opencv-python-headless`. La mise en place complète est décrite dans [DEPLOIEMENT-WORKER.md](DEPLOIEMENT-WORKER.md).
 
 ```bash
-npm run dev
-npm run build
-npm run preview
-npm run generate
+npm run build:worker
 ```
 
-## Base de donnees
+```bash
+node .output/worker/index.cjs
+```
 
-Le schema Prisma contient actuellement une table feedbacks avec les informations collectees depuis le formulaire utilisateur : profil, besoin d'automatisation, volume de VOD, plateforme de reception, email et manque principal.
+## Tests
 
-La migration initiale est presente dans prisma/migrations, mais son application sur Neon reste a finaliser.
+Tests unitaires (sous Node 22, avec `NODE_OPTIONS=--experimental-strip-types`) :
 
-## Structure utile
+```bash
+npm test
+```
 
-- app/pages : pages Nuxt de la landing, du flow interactif et de l'admin
-- app/components/landing/sections : sections decoupees de la landing
-- server/api : endpoints feedback et admin
-- server/utils/prisma.ts : initialisation Prisma
-- prisma/schema.prisma : schema de donnees
-- tasks : suivi des taches et lecons du projet
+Tests d'intégration : voir [scripts/integration/README.md](scripts/integration/README.md). Ils rejouent toutes les migrations sur une base en mémoire.
 
-## Statut de livraison
+## Déploiement
 
-Le projet est proche d'une V1 exploitable pour tests utilisateurs. La partie interface et parcours produit est livree. La derniere marche restante est la validation complete du stockage des feedbacks sur la base Neon distante.
+Chaque fusion dans `main` lance le déploiement : tests unitaires, compilation, puis redémarrage du site et du worker. Les migrations qui ne font qu'ajouter sont appliquées automatiquement ; une migration qui supprime ou modifie des données arrête le déploiement pour être relue à la main.
+
+## Documentation
+
+| Document | Contenu |
+|---|---|
+| [STORY.md](STORY.md) | L'histoire du projet et ses décisions |
+| [CLAUDE.md](CLAUDE.md) | État technique, règles d'exploitation et notes de session |
+| [PRISE-DE-POSITION.md](PRISE-DE-POSITION.md) | Choix assumés, et ce qui les ferait changer |
+| [BACKLOG.md](BACKLOG.md), [CHECKLIST-OUVERTURE.md](CHECKLIST-OUVERTURE.md) | Reste à faire (pas toujours à jour) |
+| [DEPLOIEMENT-WORKER.md](DEPLOIEMENT-WORKER.md), [OPS-SAUVEGARDES.md](OPS-SAUVEGARDES.md) | Exploitation du serveur |
+| [PROCEDURE-TIKTOK.md](PROCEDURE-TIKTOK.md), [PROCEDURE-INSTAGRAM.md](PROCEDURE-INSTAGRAM.md), [GOOGLE-AUDIT.md](GOOGLE-AUDIT.md) | Obtenir les accès des plateformes |
+
+## Contact
+
+contact.clippeak@sassify.fr
