@@ -26,7 +26,7 @@ const navLinks = [
 
 useSeoMeta({
   title: 'Clippeak : tes meilleurs moments Twitch, en clips verticaux',
-  description: 'Clippeak repère les pics de réaction de ton chat Twitch et prépare des clips verticaux avec titre et sous-titres. Tu valides, puis tu publies. Bêta sur invitation.',
+  description: 'Clippeak écoute tes lives Twitch, repère les meilleurs moments et prépare des clips verticaux avec titre et sous-titres. Tu valides, puis tu publies. Bêta sur invitation.',
   ogTitle: 'Clippeak : tes meilleurs moments Twitch, en clips verticaux',
   ogDescription: 'Des clips verticaux prêts à valider, tirés de tes lives Twitch. Bêta sur invitation, gratuite : 2 lives découpés par mois.',
   ogType: 'website',

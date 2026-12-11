@@ -6,7 +6,7 @@ const steps = [
   },
   {
     title: 'Clippeak découpe ton live',
-    text: 'Il analyse ton chat, repère les pics de réaction, puis monte chaque moment fort en clip vertical avec titre et sous-titres.'
+    text: 'Il transcrit ce que tu dis, repère les passages avec une accroche et une chute, puis monte chacun en clip vertical avec titre et sous-titres.'
   },
   {
     title: 'Tu valides, tu publies',

@@ -40,7 +40,7 @@ const fill = computed(() => `${(packs.value - 1) / (MAX_PACKS - 1) * 100}%`)
 
 // Meme formule des deux cotes : incluse dans Creator, absente de Starter.
 const longLine = 'Extraits de VOD (format long 16:9, type YouTube)'
-const starterItems = computed(() => [`${FREE_LIVES} lives par mois, découpés en entier`, 'Aucun filigrane', 'Détection par chat et montage vertical', 'Validation par lots de 4 clips', 'Téléchargement des clips validés'])
+const starterItems = computed(() => [`${FREE_LIVES} lives par mois, découpés en entier`, 'Aucun filigrane', 'Détection des moments forts et montage vertical', 'Validation par lots de 4 clips', 'Téléchargement des clips validés'])
 const creatorItems = computed(() => ['Tout ce qui est dans Starter', `Autant de lives que tu veux (au lieu de ${FREE_LIVES})`, longLine, 'Résiliable à tout moment'])
 </script>
 

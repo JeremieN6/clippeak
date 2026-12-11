@@ -1,6 +1,6 @@
 <script setup lang="ts">
 const features = [
-  { title: 'Le moment', text: 'Quand ton chat explose, Clippeak le détecte, puis écoute ce que tu dis pour garder un passage qui a un vrai début et une vraie fin.' },
+  { title: 'Le moment', text: 'Une IA lit tout ce que tu as dit et cherche les passages qui tiennent tout seuls : une blague, une histoire, un coup de gueule. Si ton chat réagit au même moment, c’est un point en plus.' },
   { title: 'La coupe', text: 'Le clip commence au début d’une phrase et se termine après la chute, sans couper au milieu.' },
   { title: 'Le montage', text: 'Format 9:16 avec titre, sous-titres mot par mot et zoom d’ouverture, selon le style que tu as choisi.' },
   { title: 'La publication', text: 'Tu valides chaque clip, puis tu le télécharges ou tu le publies sur YouTube Shorts, tout de suite ou à l’heure que tu choisis.' }

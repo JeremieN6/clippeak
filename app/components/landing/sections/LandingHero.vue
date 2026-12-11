@@ -16,7 +16,7 @@ const props = defineProps<{
       </h1>
 
       <p class="mt-5 max-w-xl text-base leading-7 text-clippeak-muted sm:text-lg sm:leading-8">
-        Clippeak repère les moments où ton chat s’emballe et en fait des clips avec titre et sous-titres. Tu les valides un par un, rien ne part sans ton accord.
+        Clippeak écoute ton live, repère tes meilleurs moments et en fait des clips avec titre et sous-titres. Tu les valides un par un, rien ne part sans ton accord.
       </p>
 
       <div class="mt-8 flex flex-col gap-3 sm:flex-row">
