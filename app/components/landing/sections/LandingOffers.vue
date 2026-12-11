@@ -35,114 +35,89 @@ const eur = (n: number) => `${new Intl.NumberFormat('fr-FR', { maximumFractionDi
 const clips = computed(() => CLIPS_PER_PACK * packs.value)
 const perMonth = computed(() => (yearly.value ? saving.perMonth : CREATOR_PRICE.monthly) * packs.value)
 const yearTotal = computed(() => CREATOR_PRICE.yearly * packs.value)
-const fullYear = computed(() => saving.fullYear * packs.value)
 const saved = computed(() => saving.saved * packs.value)
 const fill = computed(() => `${(packs.value - 1) / (MAX_PACKS - 1) * 100}%`)
 
-const starterItems = computed(() => [`${FREE_LIVES} lives par mois, découpés en entier`, 'Aucun filigrane', 'Détection par chat et montage vertical', 'Validation par lots de 4 clips', 'Téléchargement des clips validés'])
-const creatorItems = ['Tout ce qui est dans Starter', 'Résiliable à tout moment']
 // Meme formule des deux cotes : incluse dans Creator, absente de Starter.
 const longLine = 'Extraits de VOD (format long 16:9, type YouTube)'
+const starterItems = computed(() => [`${FREE_LIVES} lives par mois, découpés en entier`, 'Aucun filigrane', 'Détection par chat et montage vertical', 'Validation par lots de 4 clips', 'Téléchargement des clips validés'])
+const creatorItems = computed(() => ['Tout ce qui est dans Starter', `Autant de lives que tu veux (au lieu de ${FREE_LIVES})`, longLine, 'Résiliable à tout moment'])
 </script>
 
 <template>
-  <section ref="section" class="rounded-3xl px-6 py-10 sm:px-10">
-    <p class="text-center text-xs uppercase tracking-[0.26em] text-clippeak-violetLight/80">Tarifs</p>
-    <h2 class="mt-4 text-center font-display text-4xl font-extrabold sm:text-5xl">
-      Tu paies des clips,
-      <span class="text-clippeak-violetLight">pas des heures de live.</span>
-    </h2>
-    <p class="mt-3 text-center text-base text-clippeak-muted">Accès gratuit pendant la bêta, sur invitation. Passe à l'offre payante quand tu as besoin de plus de clips.</p>
+  <section ref="section">
+    <div class="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+      <div>
+        <h2 class="text-balance font-display text-3xl font-semibold sm:text-4xl">Tu paies des clips, pas des heures de live</h2>
+        <p class="mt-4 max-w-xl text-[15px] leading-7 text-clippeak-muted">Gratuit pendant la bêta, sur invitation. L’offre payante servira quand il te faudra plus de clips.</p>
+      </div>
 
-    <div class="mt-8 flex justify-center">
-      <div class="inline-flex rounded-2xl border border-white/10 bg-black/30 p-1" role="radiogroup" aria-label="Rythme de facturation">
-        <button type="button" role="radio" :aria-checked="yearly" class="inline-flex h-11 items-center gap-2 rounded-xl px-5 text-sm font-semibold transition" :class="yearly ? 'bg-clippeak-violet text-white' : 'text-white/70 hover:text-white'" @click="setBilling(true)">
-          Annuel <span class="rounded-full bg-white/15 px-2 py-0.5 text-xs font-bold">−{{ saving.percent }} %</span>
+      <div class="inline-flex self-start rounded-[12px] border border-white/10 p-1 md:self-auto" role="radiogroup" aria-label="Rythme de facturation">
+        <button type="button" role="radio" :aria-checked="yearly" class="h-10 rounded-lg px-4 text-sm font-medium transition-colors" :class="yearly ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white'" @click="setBilling(true)">
+          Annuel
         </button>
-        <button type="button" role="radio" :aria-checked="!yearly" class="inline-flex h-11 items-center rounded-xl px-5 text-sm font-semibold transition" :class="!yearly ? 'bg-clippeak-violet text-white' : 'text-white/70 hover:text-white'" @click="setBilling(false)">
+        <button type="button" role="radio" :aria-checked="!yearly" class="h-10 rounded-lg px-4 text-sm font-medium transition-colors" :class="!yearly ? 'bg-white/10 text-white' : 'text-white/60 hover:text-white'" @click="setBilling(false)">
           Mensuel
         </button>
       </div>
     </div>
 
-    <div class="mx-auto mt-8 grid max-w-4xl gap-6 md:grid-cols-2">
-      <article class="rounded-3xl bg-black/20 p-8">
-        <div class="flex items-center justify-between gap-3">
-          <p class="text-lg font-bold uppercase tracking-[0.12em] text-white/70">Starter</p>
-          <span class="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full bg-[#12302A] px-3 text-[13px] font-extrabold text-[#6EDDB8]"><span class="h-1.5 w-1.5 rounded-full bg-[#6EDDB8]" aria-hidden="true" />Bêta gratuite</span>
-        </div>
+    <div class="mt-8 grid overflow-hidden rounded-2xl border border-white/10 bg-[#14141b] md:grid-cols-2">
+      <article class="flex flex-col p-6 sm:p-8">
+        <h3 class="text-lg font-semibold">Starter</h3>
+        <p class="mt-4 font-display text-4xl font-semibold tabular-nums">0 €<span class="ml-2 text-base font-normal text-clippeak-muted">par mois</span></p>
+        <p class="mt-2 text-sm text-clippeak-muted">Pendant toute la bêta</p>
 
-        <p class="mt-6 font-display text-5xl font-bold">0€<span class="ml-2 text-2xl text-clippeak-muted">/mois</span></p>
-        <p class="mt-2 text-sm text-clippeak-muted">Pendant toute la période bêta.</p>
-
-        <ul class="mt-6 flex flex-col gap-3.5 text-[15px] leading-[22px] text-white/90">
+        <ul class="mb-8 mt-6 flex flex-col gap-3 border-t border-white/10 pt-6 text-[15px] leading-6 text-white/90">
           <li v-for="item in starterItems" :key="item" class="flex items-start gap-3">
-            <span class="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[#2A1F4A] text-[#C9B2FF]"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+            <svg class="mt-1 flex-none text-clippeak-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
             <span>{{ item }}</span>
           </li>
           <!-- Argument de l'offre payante : les extraits longs ne sont pas dans le gratuit (reserve cote serveur). -->
-          <li class="flex items-start gap-3 text-white/50">
-            <span class="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[#2C2837] text-[#928BA2]"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" /></svg></span>
-            <span>{{ longLine }} <span class="sr-only">(non inclus)</span></span>
+          <li class="flex items-start gap-3 text-white/45">
+            <svg class="mt-1 flex-none" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12" /></svg>
+            <span><span class="line-through">{{ longLine }}</span> <span class="sr-only">(non inclus)</span></span>
           </li>
         </ul>
 
-        <a href="/connexion" @click="trackEvent('login_clicked', { location: 'pricing' })" class="mt-8 block w-full rounded-2xl bg-clippeak-violet px-5 py-3 text-center text-sm font-semibold text-white transition hover:bg-clippeak-violetLight">
+        <a href="/connexion" @click="trackEvent('login_clicked', { location: 'pricing' })" class="mt-auto inline-flex h-12 items-center justify-center rounded-[10px] bg-clippeak-violet px-5 text-sm font-semibold text-white transition-colors hover:bg-[#6d28d9]">
           Se connecter avec Twitch
         </a>
       </article>
 
-      <article class="rounded-3xl bg-gradient-to-b from-clippeak-violet/25 to-black/20 p-8 shadow-glow">
-        <div class="flex items-center justify-between gap-3">
-          <p class="text-lg font-bold uppercase tracking-[0.12em] text-white">Creator</p>
-          <span class="inline-flex h-7 items-center whitespace-nowrap rounded-full bg-[#33280F] px-3 text-[13px] font-extrabold text-[#F6C260]">Bientôt disponible</span>
-        </div>
+      <article class="flex flex-col border-t border-white/10 p-6 sm:p-8 md:border-l md:border-t-0">
+        <h3 class="text-lg font-semibold">Creator</h3>
+        <p class="mt-4 font-display text-4xl font-semibold tabular-nums">
+          {{ eur(perMonth) }}<span class="ml-2 text-base font-normal text-clippeak-muted">par mois</span>
+        </p>
+        <p v-if="yearly" class="mt-2 text-sm text-clippeak-muted">{{ eur(yearTotal) }} facturés par an, soit {{ eur(saved) }} de moins qu’au mois</p>
+        <p v-else class="mt-2 text-sm text-clippeak-muted">Sans engagement. En annuel, {{ eur(saved) }} de moins par an</p>
 
-        <div class="mt-6">
+        <div class="mt-6 border-t border-white/10 pt-6">
           <div class="flex items-baseline justify-between gap-3 text-sm">
             <span class="font-semibold text-white" aria-live="polite">{{ clips }} clips par mois</span>
-            <span class="text-white/60">{{ packs }} pack{{ packs > 1 ? 's' : '' }} de {{ CLIPS_PER_PACK }}</span>
+            <span class="text-clippeak-muted">{{ packs }} pack{{ packs > 1 ? 's' : '' }} de {{ CLIPS_PER_PACK }}</span>
           </div>
           <input v-model.number="packs" type="range" @change="trackEvent('pricing_packs_changed', { packs })" min="1" :max="MAX_PACKS" step="1" class="pack-range mt-3 w-full" :style="{ '--fill': fill }" aria-label="Nombre de clips par mois" :aria-valuetext="`${clips} clips par mois`">
-          <div class="mt-2 flex justify-between text-[11px] text-white/50" aria-hidden="true">
-            <span v-for="n in MAX_PACKS" :key="n" :class="n === packs ? 'font-bold text-white' : ''">{{ n * CLIPS_PER_PACK }}</span>
+          <div class="mt-2 flex justify-between text-xs tabular-nums text-clippeak-muted" aria-hidden="true">
+            <span v-for="n in MAX_PACKS" :key="n" :class="n === packs ? 'text-white' : ''">{{ n * CLIPS_PER_PACK }}</span>
           </div>
         </div>
 
-        <p class="mt-5 font-display text-5xl font-bold text-white">
-          {{ eur(perMonth) }}<span class="ml-2 text-2xl text-white/60">/mois</span>
-        </p>
-        <p v-if="yearly" class="mt-2 text-sm text-white/80">
-          Facturé {{ eur(yearTotal) }} par an, au lieu de <span class="line-through">{{ eur(fullYear) }}</span> ({{ eur(CREATOR_PRICE.monthly * packs) }} × 12).
-        </p>
-        <p v-else class="mt-2 text-sm text-white/80">Facturé chaque mois, sans engagement.</p>
-        <!-- Economie en vert : acquise en annuel, proposee en mensuel (meme montant). -->
-        <p class="mt-3 inline-flex min-h-[30px] items-center rounded-full bg-[#12302A] px-3 py-1 text-[13px] font-extrabold text-[#6EDDB8]">
-          {{ yearly ? `Tu économises ${eur(saved)} par an` : `En annuel, tu économiserais ${eur(saved)} par an` }}
-        </p>
-
-        <ul class="mt-6 flex flex-col gap-3.5 text-[15px] leading-[22px] text-white/90">
-          <li class="flex items-start gap-3">
-            <span class="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[#3B2A6E] text-[#E4D9FF]"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
-            <span><strong class="font-extrabold">{{ clips }} clips par mois</strong> et autant de lives que tu veux (au lieu de {{ FREE_LIVES }} lives)</span>
-          </li>
-          <li class="flex items-start gap-3">
-            <span class="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[#3B2A6E] text-[#E4D9FF]"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
-            <span><strong class="font-extrabold">Extraits de VOD</strong> (format long 16:9, type YouTube)</span>
-          </li>
+        <ul class="mb-8 mt-6 flex flex-col gap-3 text-[15px] leading-6 text-white/90">
           <li v-for="item in creatorItems" :key="item" class="flex items-start gap-3">
-            <span class="flex h-[22px] w-[22px] flex-none items-center justify-center rounded-full bg-[#3B2A6E] text-[#E4D9FF]"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
+            <svg class="mt-1 flex-none text-clippeak-muted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
             <span>{{ item }}</span>
           </li>
         </ul>
 
-        <button type="button" disabled class="mt-8 w-full rounded-2xl bg-clippeak-violet px-5 py-3 text-sm font-semibold text-white opacity-60">
+        <button type="button" disabled class="mt-auto h-12 rounded-[10px] border border-white/10 px-5 text-sm font-semibold text-white/50">
           Bientôt disponible
         </button>
       </article>
     </div>
 
-    <p class="mx-auto mt-6 max-w-2xl text-center text-xs text-clippeak-muted">Prix en euros, sans TVA (TVA non applicable, art. 293 B du CGI). Tu paies le nombre de clips produits, pas la durée de tes lives.</p>
+    <p class="mt-4 text-xs text-clippeak-muted">Prix en euros. TVA non applicable, art. 293 B du CGI</p>
   </section>
 </template>
 

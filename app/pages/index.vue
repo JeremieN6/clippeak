@@ -1,8 +1,6 @@
 <script setup lang="ts">
 import LandingNavbar from '../components/landing/sections/LandingNavbar.vue'
 import LandingHero from '../components/landing/sections/LandingHero.vue'
-import LandingVisual from '../components/landing/sections/LandingVisual.vue'
-import LandingProblem from '../components/landing/sections/LandingProblem.vue'
 import LandingHowItWorks from '../components/landing/sections/LandingHowItWorks.vue'
 import LandingFeatures from '../components/landing/sections/LandingFeatures.vue'
 import LandingOffers from '../components/landing/sections/LandingOffers.vue'
@@ -11,8 +9,6 @@ import LandingFinalCta from '../components/landing/sections/LandingFinalCta.vue'
 import LandingFooter from '../components/landing/sections/LandingFooter.vue'
 
 const sectionIds = {
-  visual: 'visual',
-  problem: 'problem',
   how: 'how-it-works',
   features: 'features',
   offers: 'offers',
@@ -22,7 +18,7 @@ const sectionIds = {
 
 const navLinks = [
   { href: '/try-now', label: 'Voir la démo' },
-  { href: `#${sectionIds.features}`, label: 'Bénéfices' },
+  { href: `#${sectionIds.features}`, label: 'Le montage' },
   { href: `#${sectionIds.how}`, label: 'Comment ça marche' },
   { href: `#${sectionIds.offers}`, label: 'Offres' },
   { href: `#${sectionIds.faq}`, label: 'FAQ' }
@@ -36,48 +32,44 @@ useSeoMeta({
   ogType: 'website',
   twitterCard: 'summary'
 })
+
+// Fond uni sur la landing seulement : le halo violet et le grain sont globaux (main.css), les autres pages les gardent.
+useHead({ bodyAttrs: { class: 'page-landing' } })
 </script>
 
 <template>
-  <main class="mx-auto w-full max-w-7xl px-5 pb-14 pt-6 sm:px-8 sm:pt-8">
+  <main class="mx-auto w-full max-w-6xl px-5 pb-12 pt-6 sm:px-8 sm:pt-8">
     <LandingNavbar :links="navLinks" primary-href="/connexion" />
 
     <LandingHero primary-href="/connexion" secondary-href="/try-now" />
 
-    <section :id="sectionIds.visual" class="mt-12 scroll-mt-24">
-      <LandingVisual />
-    </section>
-
-    <!-- <section :id="sectionIds.logos" class="mt-12 scroll-mt-24">
-      <LandingClientLogos />
-    </section> -->
-
-    <section :id="sectionIds.problem" class="mt-14 scroll-mt-24">
-      <LandingProblem />
-    </section>
-
-    <section :id="sectionIds.how" class="mt-14 scroll-mt-24">
+    <section :id="sectionIds.how" class="mt-16 scroll-mt-24 sm:mt-24">
       <LandingHowItWorks />
     </section>
 
-    <section :id="sectionIds.features" class="mt-14 scroll-mt-24">
+    <section :id="sectionIds.features" class="mt-16 scroll-mt-24 sm:mt-24">
       <LandingFeatures />
     </section>
 
-    <section :id="sectionIds.offers" class="mt-14 scroll-mt-24">
+    <section :id="sectionIds.offers" class="mt-16 scroll-mt-24 sm:mt-24">
       <LandingOffers />
     </section>
 
-    <section :id="sectionIds.faq" class="mt-14 scroll-mt-24">
+    <section :id="sectionIds.faq" class="mt-16 scroll-mt-24 sm:mt-24">
       <LandingFaq />
     </section>
 
-    <section :id="sectionIds.cta" class="mt-14 scroll-mt-24">
+    <section :id="sectionIds.cta" class="mt-16 scroll-mt-24 sm:mt-24">
       <LandingFinalCta />
     </section>
 
-    <div class="mt-12">
+    <div class="mt-16 sm:mt-24">
       <LandingFooter />
     </div>
   </main>
 </template>
+
+<style>
+body.page-landing { background: #0c0c11; }
+body.page-landing .noise-layer { display: none; }
+</style>

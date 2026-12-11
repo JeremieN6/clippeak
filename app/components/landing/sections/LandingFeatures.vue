@@ -1,35 +1,24 @@
+<script setup lang="ts">
+const features = [
+  { title: 'Le moment', text: 'Quand ton chat explose, Clippeak le détecte, puis écoute ce que tu dis pour garder un passage qui a un vrai début et une vraie fin.' },
+  { title: 'La coupe', text: 'Le clip commence au début d’une phrase et se termine après la chute, sans couper au milieu.' },
+  { title: 'Le montage', text: 'Format 9:16 avec titre, sous-titres mot par mot et zoom d’ouverture, selon le style que tu as choisi.' },
+  { title: 'La publication', text: 'Tu valides chaque clip, puis tu le télécharges ou tu le publies sur YouTube Shorts, tout de suite ou à l’heure que tu choisis.' }
+]
+</script>
+
 <template>
-  <section class="relative overflow-hidden rounded-3xl px-6 py-10 sm:px-10"> <!-- bg-clippeak-surface/40 -->
-    <div class="absolute inset-0 bg-[linear-gradient(to_right,rgba(124,58,237,0.04)_1px,transparent_1px),linear-gradient(to_bottom,rgba(124,58,237,0.04)_1px,transparent_1px)] bg-[size:52px_52px]"></div>
-
-    <div class="relative">
-      <p class="text-center text-xs uppercase tracking-[0.26em] text-clippeak-violetLight/80">Fonctionnalités</p>
-      <h2 class="mt-4 text-center font-display text-4xl font-extrabold leading-tight sm:text-5xl">
-        Tout ce dont tu as besoin
-        <span class="block text-clippeak-violetLight">pour clipper sans effort.</span>
-      </h2>
-
-      <div class="mt-10 grid gap-4 md:grid-cols-2">
-      <article class="rounded-2xl border border-clippeak-violet/25 bg-black/30 p-6">
-        <h3 class="font-semibold">Détection par pic de chat</h3>
-        <p class="mt-2 text-sm text-clippeak-muted">Quand ton chat explose, Clippeak le détecte, puis écoute ce que tu dis pour garder le moment qui a un vrai début et une vraie fin.</p>
-      </article>
-
-      <article class="rounded-2xl border border-clippeak-violet/25 bg-black/30 p-6">
-        <h3 class="font-semibold">Découpage intelligent</h3>
-        <p class="mt-2 text-sm text-clippeak-muted">Le clip commence au début d'une phrase et se termine proprement après la chute, sans couper au milieu.</p>
-      </article>
-
-      <article class="rounded-2xl border border-clippeak-violet/25 bg-black/30 p-6">
-        <h3 class="font-semibold">Montage vertical</h3>
-        <p class="mt-2 text-sm text-clippeak-muted">Format 9:16 avec titre, sous-titres mot par mot et zoom d'ouverture, selon le style que tu as choisi.</p>
-      </article>
-
-      <article class="rounded-2xl border border-clippeak-violet/25 bg-black/30 p-6">
-        <h3 class="font-semibold">Validation et publication</h3>
-        <p class="mt-2 text-sm text-clippeak-muted">Tu valides chaque clip, puis tu le télécharges ou tu le publies sur YouTube Shorts, tout de suite ou à l'heure que tu choisis.</p>
-      </article>
-      </div>
+  <section class="grid gap-8 lg:grid-cols-[1fr_1.6fr]">
+    <div>
+      <h2 class="text-balance font-display text-3xl font-semibold sm:text-4xl">Ce que Clippeak fait sur chaque clip</h2>
+      <p class="mt-4 max-w-sm text-[15px] leading-7 text-clippeak-muted">Revoir six heures de VOD pour retrouver trente secondes, puis les remonter à la main.</p>
     </div>
+
+    <dl class="divide-y divide-white/10 border-y border-white/10">
+      <div v-for="item in features" :key="item.title" class="grid gap-2 py-5 sm:grid-cols-[10rem_1fr] sm:gap-6">
+        <dt class="font-semibold">{{ item.title }}</dt>
+        <dd class="text-[15px] leading-7 text-clippeak-muted">{{ item.text }}</dd>
+      </div>
+    </dl>
   </section>
 </template>
