@@ -11,7 +11,7 @@ const elapsedMs = ref(0)
 const activeStepIndex = ref(-1)
 const completedStepIndex = ref(-1)
 const analysisPct = ref(0)
-const detectedPeaks = ref<number | null>(null)
+const detectedMoments = ref<number | null>(null)
 const resultClipsCount = ref(0)
 
 const timers: Array<ReturnType<typeof setTimeout>> = []
@@ -19,8 +19,8 @@ const intervals: Array<ReturnType<typeof setInterval>> = []
 
 const flowSteps = [
   { label: 'Lecture de la VOD', duration: 4000 },
-  { label: 'Analyse du chat Twitch', duration: 11000 },
-  { label: "Détection des pics d'activité", duration: 12000 },
+  { label: 'Transcription de ce que tu dis', duration: 11000 },
+  { label: 'Repérage des meilleurs moments', duration: 12000 },
   { label: 'Choix du début et de la fin de chaque clip', duration: 19000 },
   { label: 'Montage vertical avec titre et sous-titres', duration: 14000 }
 ]
@@ -79,7 +79,7 @@ async function startFakeProcessing() {
   activeStepIndex.value = -1
   completedStepIndex.value = -1
   analysisPct.value = 0
-  detectedPeaks.value = null
+  detectedMoments.value = null
 
   const ticker = setInterval(() => {
     elapsedMs.value = Math.min(totalDurationMs, elapsedMs.value + 100)
@@ -104,7 +104,7 @@ async function startFakeProcessing() {
     }
 
     if (index === 2) {
-      detectedPeaks.value = Math.floor(Math.random() * 8) + 8
+      detectedMoments.value = Math.floor(Math.random() * 8) + 8
     }
 
     completedStepIndex.value = index
@@ -114,7 +114,7 @@ async function startFakeProcessing() {
   processingPhase.value = 'done'
   activeStepIndex.value = -1
   elapsedMs.value = totalDurationMs
-  resultClipsCount.value = detectedPeaks.value ?? Math.floor(Math.random() * 8) + 8
+  resultClipsCount.value = detectedMoments.value ?? Math.floor(Math.random() * 8) + 8
   emit('completed')
 }
 
@@ -137,7 +137,7 @@ function launchFlow() {
 const exampleClips = [
   { title: 'Il a vraiment dit ça en direct devant tout le monde', score: '8.6', duration: '0:42' },
   { title: 'Le penalty que personne n’a vu venir', score: '8.1', duration: '0:35' },
-  { title: 'Mon chat a complètement pété les plombs', score: '7.4', duration: '0:51' }
+  { title: 'Le coup de gueule que je n’avais pas prévu', score: '7.4', duration: '0:51' }
 ]
 
 onBeforeUnmount(() => {
@@ -213,8 +213,8 @@ onBeforeUnmount(() => {
             <p v-if="index === 0 && stepState(index) !== 'pending'" class="mt-2 text-sm text-clippeak-muted">
               Scan ultra-rapide : {{ analysisPct }}%
             </p>
-            <p v-if="index === 2 && detectedPeaks !== null && stepState(index) === 'done'" class="mt-2 text-sm text-emerald-300">
-              {{ detectedPeaks }} pics trouvés
+            <p v-if="index === 2 && detectedMoments !== null && stepState(index) === 'done'" class="mt-2 text-sm text-emerald-300">
+              {{ detectedMoments }} moments trouvés
             </p>
           </li>
         </ol>
