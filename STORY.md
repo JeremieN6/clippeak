@@ -15,7 +15,7 @@ Donner a voir, sans backend de production reel, ce a quoi ressemblerait un servi
 ## Statut actuel
 Clippeak est un vrai produit en bêta sur invitation. Un streamer se connecte avec Twitch ; l'outil détecte ses VODs, repère les moments forts (chat + transcription), découpe et monte des clips verticaux avec sa direction artistique, et lui propose des lots à valider dans un studio. Rien n'est publié sans son accord ; la publication YouTube fonctionne (en privé tant que Google n'a pas audité l'application). Un plafond gratuit de 40 clips par mois protège le serveur ; un plan payant « Creator » à 19 EUR par mois est branché sur Stripe, passé en production le 2026-11-02. La page d'accueil décrit le produit réel, la démo `/try-now` reste une simulation annoncée comme telle.
 
-Pas encore ouvert au public : réponses de Google et YouTube attendues, TikTok et Instagram à obtenir, premiers vrais streamers à inviter. Le suivi détaillé est dans `CHECKLIST-OUVERTURE.md`.
+Pas encore de streamer externe : l'inscription libre est ouverte (12 places) mais personne ne s'est inscrit au 11 décembre 2026. Audit YouTube renvoyé le 30 novembre (réponse attendue) ; application TikTok validée, audit de publication à demander ; Instagram publie sur le compte du porteur, revue Meta à confirmer. Le suivi détaillé est dans `CHECKLIST-OUVERTURE.md` (ancienne) et `CLAUDE.md`.
 
 ---
 
@@ -108,5 +108,20 @@ Constat du test réel (live d'un ami, 2 h 31) : couper un live à 8 clips fait p
 ## 2026-11-23 -- Première prospection et veille sur StreamLadder
 Premiers contacts à froid : 10 streamers francophones (GTA RP, EA FC, Just Chatting) choisis d'après leur régularité réelle sur Twitch (lives des 14 derniers jours), contactés en deux séries de 5 pour ne pas saturer le serveur ni l'apprentissage ; message court, sans lien de parrainage du fondateur (décision du porteur : un lien de parrainage dans un message de prospection se lit comme de l'affiliation). Canal : DM Instagram du compte perso, ou e-mail quand la bio Twitch en donne un (à privilégier ; un seul canal au premier contact, relance sur l'autre). Suivi dans un carnet Artifact « Prospection Clippeak ». Veille : StreamLadder (outil concurrent, plusieurs outils autour du clip, ClipGPT réservé à son offre à 27 $/mois, le streamer doit coller le lien de sa VOD) ; notre différence à mettre en avant : zéro action du streamer, validation avant publication, prix et public francophone. Idée « retrouver un moment oublié » mise de côté : à ajouter à « Prochainement » (saisie dans /admin par le porteur) et à ne construire que si des streamers la demandent. À mesurer : taux de réponse par canal (Instagram vs e-mail).
 
+## 2026-11-25 -- TikTok valide l'application
+Après le refus du 13 novembre (icône), TikTok for Developers a validé l'application (déclaré par le porteur). Cela ne suffit pas pour publier en public : il reste l'audit de publication, et les clés de production ne sont pas confirmées sur le serveur. Aucun envoi TikTok réel n'existe encore.
+
+## 2026-11-26 -- Les vidéos sortent en public sur YouTube
+Apprentissage terrain : l'hypothèse « tant que Google n'a pas audité, YouTube garde les vidéos en privé » était vraie lors du premier essai (29 octobre) et fausse un mois plus tard. Le studio l'affichait encore à six endroits, et une vidéo de démonstration entière avait été montée sur cette croyance. Le message a été retiré. Leçon : vérifier un comportement réel avant de l'affirmer, et lire les messages d'une plateforme mot à mot (YouTube acceptait un déroulé écrit ou une vidéo, pas seulement une vidéo).
+
+## 2026-11-30 -- Audit YouTube : un numéro de projet erroné, formulaire renvoyé
+YouTube a demandé une vidéo, puis des identifiants de démonstration (réponse : une page d'accès réservée aux relecteurs, qui ouvre une chaîne d'exemple), puis a refusé le formulaire pour un numéro de projet invalide. Le bon numéro se lit dans le préfixe de l'identifiant client OAuth. Le formulaire est renvoyé avec ses pièces jointes ; aucune réponse connue au 11 décembre. Les pages légales ont été remises à jour avant l'envoi.
+
+## 2026-12-09 -- La base de données peut enfin dormir
+Le plan gratuit de la base (Neon) offre 100 heures de calcul par mois ; Clippeak en consommait environ 195, parce que le serveur interrogeait la base toutes les 20 secondes, même sans travail. Au repos, le worker n'interroge plus la base que sur un signal du site, à l'heure d'une publication programmée ou toutes les 30 minutes.
+
+## 2026-12-11 -- Où en est Clippeak (chiffres de la base de production, 11 décembre 2026)
+1 chaîne réelle (celle du porteur), 0 demande d'accès, 1 invitation, 50 clips produits dont 9 approuvés, 6 publications réussies (4 Instagram, 2 YouTube), aucun vrai paiement. Le produit est construit et vérifié de bout en bout ; le goulot est maintenant l'acquisition et les validations des plateformes. La prospection manuelle par message privé ne convient pas au porteur : un autre canal reste à trouver.
+
 ## Derniere mise a jour
-2026-11-13 -- TikTok : premiere revue refusee (icone), corrigee. 2026-11-02 -- Statut mis a jour (produit reel, Stripe en production). 2026-10-25 -- Banque de reference redefinie (base de tout). 2026-10-24 -- Ajout du bilan du pipeline de clips (verifie en local, non deploye). Pivot V2 du 2026-10-23 conserve. Creation initiale du fichier le 2026-08-27 a partir de l'historique git et de `tasks/lessons.md`.
+2026-12-11 -- État des lieux et mise à jour des décisions de novembre. 2026-11-13 -- TikTok : premiere revue refusee (icone), corrigee. 2026-11-02 -- Statut mis a jour (produit reel, Stripe en production). 2026-10-25 -- Banque de reference redefinie (base de tout). 2026-10-24 -- Ajout du bilan du pipeline de clips (verifie en local, non deploye). Pivot V2 du 2026-10-23 conserve. Creation initiale du fichier le 2026-08-27 a partir de l'historique git et de `tasks/lessons.md`.
