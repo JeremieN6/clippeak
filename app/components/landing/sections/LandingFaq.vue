@@ -4,11 +4,11 @@ const faqOpen = ref<number | null>(0)
 const faqs = [
   {
     q: 'Comment Clippeak sait quels moments clipper ?',
-    a: "Clippeak analyse l'activité de ton chat. Quand les messages s'accumulent d'un coup, c'est qu'il se passe quelque chose, et ce passage devient un clip."
+    a: "Surtout grâce à ce que tu dis. Clippeak transcrit ton live, puis une IA le lit pour repérer les passages avec une accroche et une chute. Les réactions de ton chat comptent en plus, mais un chat calme ne t'empêche pas d'avoir des clips."
   },
   {
     q: 'Est-ce que Clippeak fonctionne sur YouTube ?',
-    a: "Pour l'instant Clippeak est optimisé pour Twitch, dont on exploite le chat pour détecter les moments forts. YouTube sera supporté dans une version future."
+    a: "Pour l'instant Clippeak découpe uniquement les lives Twitch. Tu peux publier tes clips sur YouTube Shorts, mais les lives YouTube ne seront pris en charge que dans une version future."
   },
   {
     q: 'Comment avoir accès ?',
@@ -16,7 +16,7 @@ const faqs = [
   },
   {
     q: 'Combien de clips vais-je obtenir ?',
-    a: "Clippeak découpe ton live en entier : il garde tous les bons moments, classés par note et présentés par lots de 4, sans limite de clips par live. Le nombre dépend de ton live et de ton chat. En gratuit, tu as 2 lives découpés par mois."
+    a: "Clippeak découpe ton live en entier : il garde tous les bons moments, classés par note et présentés par lots de 4, sans limite de clips par live. Le nombre dépend de ce qui se passe dans ton live. En gratuit, tu as 2 lives découpés par mois."
   },
   {
     q: 'Mes données sont-elles conservées ?',
