@@ -1,12 +1,14 @@
 <template>
-  <section class="rounded-3xl px-6 py-12 text-center sm:px-10"> <!-- bg-clippeak-surface/40 -->
-    <h2 class="mx-auto max-w-3xl font-display text-3xl font-extrabold sm:text-5xl">Arrête de perdre tes meilleurs moments. Commence à clipper intelligemment.</h2>
-    <p class="mx-auto mt-4 max-w-2xl text-clippeak-muted">Tout est pensé pour publier plus vite, sans avoir à re-regarder 6h de VOD. Bêta sur invitation : connecte-toi avec Twitch, on te prévient dès qu’une place s’ouvre.</p>
-    <div class="mt-7 flex flex-wrap items-center justify-center gap-3">
-      <a href="/connexion" @click="trackEvent('login_clicked', { location: 'final_cta' })" class="inline-flex rounded-xl bg-clippeak-violet px-7 py-3 text-sm font-semibold text-white transition hover:bg-clippeak-violetLight">
+  <section class="rounded-2xl border border-white/10 bg-[#14141b] p-6 sm:p-10 lg:flex lg:items-center lg:justify-between lg:gap-10">
+    <div>
+      <h2 class="text-balance font-display text-2xl font-semibold sm:text-3xl">Essaie sur ton prochain live</h2>
+      <p class="mt-3 max-w-xl text-[15px] leading-7 text-clippeak-muted">Connecte-toi avec Twitch. Si ta chaîne n’est pas encore invitée, tu peux réserver ta place.</p>
+    </div>
+    <div class="mt-6 flex flex-col gap-3 sm:flex-row lg:mt-0 lg:flex-none">
+      <a href="/connexion" @click="trackEvent('login_clicked', { location: 'final_cta' })" class="inline-flex h-12 items-center justify-center rounded-[10px] bg-clippeak-violet px-6 text-sm font-semibold text-white transition-colors hover:bg-[#6d28d9]">
         Se connecter avec Twitch
       </a>
-      <a href="/try-now" @click="trackEvent('demo_clicked', { location: 'final_cta' })" class="inline-flex rounded-xl border border-white/20 px-7 py-3 text-sm font-semibold text-white/90 transition hover:border-clippeak-violet/50 hover:text-white">
+      <a href="/try-now" @click="trackEvent('demo_clicked', { location: 'final_cta' })" class="inline-flex h-12 items-center justify-center rounded-[10px] border border-white/15 px-6 text-sm font-semibold text-white/90 transition-colors hover:bg-white/5">
         Voir la démo
       </a>
     </div>

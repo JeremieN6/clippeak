@@ -39,11 +39,11 @@ watch(open, (on) => { document.body.style.overflow = on ? 'hidden' : '' })
 
 <template>
   <header ref="root" class="sticky top-3 z-30 mb-8 sm:top-4">
-    <div class="rounded-2xl border border-white/10 bg-black/60 px-3 backdrop-blur-lg sm:px-6">
+    <div class="rounded-2xl border border-white/10 bg-[#14141b]/95 px-3 backdrop-blur sm:px-4">
       <div class="flex min-h-16 items-center justify-between gap-3">
         <NuxtLink to="/" class="flex min-h-11 items-center gap-2.5 no-underline" aria-label="Clippeak, accueil" @click="close()">
           <BrandMark class="h-9 w-9" />
-          <span class="font-display text-lg font-bold">Clippeak</span>
+          <span class="font-display text-lg font-semibold">Clippeak</span>
         </NuxtLink>
 
         <nav class="hidden items-center gap-1 lg:flex" aria-label="Navigation principale">
@@ -52,7 +52,7 @@ watch(open, (on) => { document.body.style.overflow = on ? 'hidden' : '' })
             :key="link.href"
             :href="link.href"
             @click="link.href === '/try-now' && trackEvent('demo_clicked', { location: 'navbar' })"
-            class="inline-flex h-11 items-center rounded-[10px] px-3.5 text-sm font-semibold text-white/80 transition hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clippeak-violetLight"
+            class="inline-flex h-11 items-center rounded-[10px] px-3.5 text-sm font-medium text-white/70 transition-colors hover:bg-white/5 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clippeak-violetLight"
           >
             {{ link.label }}
           </a>
@@ -62,7 +62,7 @@ watch(open, (on) => { document.body.style.overflow = on ? 'hidden' : '' })
           <a
             :href="props.primaryHref"
             @click="trackEvent('login_clicked', { location: 'navbar' })"
-            class="inline-flex h-11 items-center whitespace-nowrap rounded-[10px] bg-clippeak-violet px-3.5 text-sm font-bold transition sm:px-4 hover:bg-clippeak-violetLight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clippeak-violetLight"
+            class="inline-flex h-11 items-center whitespace-nowrap rounded-[10px] bg-clippeak-violet px-3.5 text-sm font-semibold transition-colors sm:px-4 hover:bg-clippeak-violetLight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-clippeak-violetLight"
           >
             Se connecter
           </a>
@@ -96,13 +96,13 @@ watch(open, (on) => { document.body.style.overflow = on ? 'hidden' : '' })
         v-if="open"
         :id="panelId"
         aria-label="Navigation principale"
-        class="absolute inset-x-0 top-[calc(100%+8px)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-white/15 bg-clippeak-surface p-2 shadow-[0_16px_40px_rgba(0,0,0,.55)] lg:hidden"
+        class="absolute inset-x-0 top-[calc(100%+8px)] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-2xl border border-white/15 bg-clippeak-surface p-2 shadow-xl lg:hidden"
       >
         <a
           v-for="link in props.links"
           :key="link.href"
           :href="link.href"
-          class="flex min-h-12 items-center justify-between rounded-xl px-4 text-[15px] font-semibold text-white/90 transition hover:bg-white/5 active:bg-white/10"
+          class="flex min-h-12 items-center justify-between rounded-xl px-4 text-[15px] font-medium text-white/90 transition-colors hover:bg-white/5 active:bg-white/10"
           @click="link.href === '/try-now' && trackEvent('demo_clicked', { location: 'navbar' }); close()"
         >
           {{ link.label }}
